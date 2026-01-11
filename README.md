@@ -39,7 +39,13 @@ graph TD
     API -->|Auth Logic| Auth[JWT Handler]
 ```
 
-## 🚀 Getting Started
+## � Screenshots
+
+![App Screenshot 1](./screenshots/111.png)
+![App Screenshot 2](./screenshots/112.png)
+![App Screenshot 3](./screenshots/113.png)
+
+## �🚀 Getting Started
 
 ### Prerequisites
 -   **Node.js** (v16+)
@@ -154,4 +160,4 @@ This flexibility allows changing the UI structure without touching the core Reac
 
 ---
 
-Built with ❤️ by **Antigravity** for the **Google Deepmind** Project.
+Built with by **Roshu** for the **RJ** Project.
