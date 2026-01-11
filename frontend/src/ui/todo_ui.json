@@ -1,0 +1,128 @@
+{
+    "type": "div",
+    "className": "container fade-in",
+    "children": [
+        
+        {
+            "type": "div",
+            "className": "todo-container",
+            "children": [
+                {
+                    "type": "card",
+                    "className": "auth-card width-full",
+                    "children": [
+                        {
+                            "type": "div",
+                            "className": "input-group",
+                            "children": [
+                                {
+                                    "type": "input",
+                                    "inputType": "text",
+                                    "className": "input-lg width-full",
+                                    "placeholder": "What needs doing today?",
+                                    "binding": "todoTitle"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "div",
+                            "className": "input-grid",
+                            "children": [
+                                {
+                                    "type": "select",
+                                    "className": "select-input",
+                                    "binding": "todoPriority",
+                                    "options": [
+                                        {
+                                            "label": "Low Priority",
+                                            "value": "LOW"
+                                        },
+                                        {
+                                            "label": "Medium Priority",
+                                            "value": "MEDIUM"
+                                        },
+                                        {
+                                            "label": "High Priority",
+                                            "value": "HIGH"
+                                        }
+                                    ]
+                                },
+                                {
+                                    "type": "date",
+                                    "binding": "todoDueDate",
+                                    "className": "date-input"
+                                },
+                                {
+                                    "type": "input",
+                                    "inputType": "text",
+                                    "placeholder": "Description (optional)",
+                                    "binding": "todoDescription"
+                                }
+                            ]
+                        },
+                        {
+                            "type": "div",
+                            "className": "form-actions",
+                            "children": [
+                                {
+                                    "type": "button",
+                                    "className": "btn width-full",
+                                    "text": "+ Add New Task",
+                                    "action": "addTodo"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "type": "table",
+                    "binding": "todos",
+                    "className": "todo-table",
+                    "children": [
+                        {
+                            "type": "text",
+                            "text": "Task",
+                            "binding": "title"
+                        },
+                        {
+                            "type": "badge",
+                            "text": "Priority",
+                            "binding": "priority",
+                            "className": "badge",
+                            "classMap": {
+                                "LOW": "badge-priority-LOW",
+                                "MEDIUM": "badge-priority-MEDIUM",
+                                "HIGH": "badge-priority-HIGH"
+                            }
+                        },
+                        {
+                            "type": "badge",
+                            "text": "Status",
+                            "binding": "status"
+                        },
+                        {
+                            "type": "date",
+                            "text": "Due Date",
+                            "binding": "due_date"
+                        }
+                    ],
+                    "emptyState": {
+                        "type": "div",
+                        "className": "empty-state",
+                        "children": [
+                            {
+                                "type": "div",
+                                "className": "empty-state-icon",
+                                "text": "✨"
+                            },
+                            {
+                                "type": "p",
+                                "text": "All caught up! Add a new task to get started."
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    ]
+}

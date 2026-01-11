@@ -1,0 +1,790 @@
+/* =========================================
+   1. Design System & Variables
+   ========================================= */
+:root {
+  /* Color Palette - Vibrant & Modern (HSL) */
+  --primary-hue: 260;
+  --primary: hsl(var(--primary-hue), 90%, 65%);
+  --primary-hover: hsl(var(--primary-hue), 90%, 55%);
+  --primary-content: #ffffff;
+
+  --accent-hue: 190;
+  --accent: hsl(var(--accent-hue), 90%, 60%);
+
+  --bg-body: hsl(240, 20%, 8%);
+  /* Deep dark background */
+  --bg-surface: hsla(240, 20%, 15%, 0.6);
+  /* Glassy surface */
+  --bg-surface-hover: hsla(240, 20%, 20%, 0.7);
+
+  --text-main: hsl(0, 0%, 98%);
+  --text-muted: hsl(240, 10%, 70%);
+  --text-light: hsl(240, 10%, 50%);
+
+  --border-color: hsla(255, 100%, 100%, 0.1);
+  --border-focus: var(--primary);
+
+  /* Status Colors */
+  --success: hsl(150, 60%, 45%);
+  --success-bg: hsla(150, 60%, 20%, 0.3);
+  --error: hsl(350, 80%, 60%);
+  --error-bg: hsla(350, 80%, 20%, 0.3);
+
+  /* Spacing & Layout */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 4rem;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  /* Effects */
+  --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.3);
+  --glass-blur: blur(12px);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =========================================
+   2. Global Reset & Base
+   ========================================= */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Animated Background Mesh */
+body::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background:
+    radial-gradient(circle at 0% 0%, hsla(var(--primary-hue), 80%, 30%, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 100% 100%, hsla(var(--accent-hue), 80%, 30%, 0.15) 0%, transparent 40%);
+  z-index: -1;
+  animation: meshRotate 60s linear infinite;
+}
+
+@keyframes meshRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* =========================================
+   3. Layout Components
+   ========================================= */
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: hsla(240, 20%, 10%, 0.85);
+  /* Slightly opaque for legibility */
+  backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--border-color);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-brand {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-toggle {
+  display: none;
+  /* Hidden on desktop */
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  font-size: 1.5rem;
+  cursor: pointer;
+  padding: var(--spacing-xs);
+}
+
+.nav-menu {
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: center;
+}
+
+.nav-item {
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: default;
+}
+
+.btn-link-nav {
+  background: transparent;
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  padding: 0.4rem 1rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 0.9rem;
+}
+
+.btn-link-nav:hover {
+  background: hsla(255, 100%, 100%, 0.05);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Main Container */
+.main-content {
+  flex: 1;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--spacing-lg);
+  position: relative;
+}
+
+/* =========================================
+   4. Component Styles
+   ========================================= */
+
+/* Use Glassmorphism Card Style */
+.auth-container,
+.todo-container {
+  /* Assuming wrapper divs might use this */
+  display: flex;
+  flex-direction: column;
+}
+
+/* Auth Pages Specifics */
+.auth-container {
+  align-items: center;
+  justify-content: center;
+  min-height: calc(80vh - 60px);
+  /* Center optically */
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: var(--spacing-xl) var(--spacing-lg);
+  background: var(--bg-surface);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.auth-card h1 {
+  font-size: 2rem;
+  margin-bottom: var(--spacing-md);
+  letter-spacing: -0.02em;
+}
+
+/* Inputs & Forms */
+.input-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+  text-align: left;
+}
+
+/* Force full width on mobile/auth */
+.auth-card .input-group {
+  flex-direction: column;
+}
+
+.input-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+  width: 100%;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  background: hsla(0, 0%, 0%, 0.2);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px hsla(var(--primary-hue), 90%, 65%, 0.2);
+  background: hsla(0, 0%, 0%, 0.4);
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.5rem;
+  background: var(--primary);
+  color: var(--primary-content);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px hsla(var(--primary-hue), 90%, 60%, 0.4);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn.width-full {
+  /* Utility likely in JSON */
+  width: 100%;
+}
+
+.btn-secondary {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+}
+
+.btn-secondary:hover {
+  border-color: var(--text-muted);
+  background: hsla(255, 100%, 100%, 0.05);
+}
+
+/* TODO List Items */
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-lg);
+}
+
+.todo-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-sm) var(--spacing-md);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  transition: var(--transition);
+}
+
+.todo-item:hover {
+  border-color: hsla(var(--primary-hue), 50%, 50%, 0.3);
+  transform: translateY(-1px);
+}
+
+.todo-checkbox {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+.todo-content {
+  flex: 1;
+  min-width: 0;
+  /* Fix flex text overflow */
+}
+
+.todo-title {
+  font-weight: 500;
+  font-size: 1.1rem;
+  margin-bottom: 0.2rem;
+}
+
+.todo-item.completed .todo-title {
+  text-decoration: line-through;
+  color: var(--text-light);
+}
+
+/* Meta Data Tags */
+.todo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.badge {
+  padding: 0.1rem 0.6rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.badge-priority-HIGH {
+  color: #ff6b6b;
+  background: rgba(255, 107, 107, 0.15);
+}
+
+.badge-priority-MEDIUM {
+  color: #ffd93d;
+  background: rgba(255, 217, 61, 0.15);
+}
+
+.badge-priority-LOW {
+  color: #6bffb8;
+  background: rgba(107, 255, 184, 0.15);
+}
+
+/* =========================================
+   5. Utilities & Feedback
+   ========================================= */
+.error-banner {
+  background: var(--error-bg);
+  color: #ffcccc;
+  border: 1px solid var(--error);
+  padding: var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--spacing-md);
+  text-align: center;
+  animation: fadeIn 0.3s;
+}
+
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: hsla(240, 20%, 8%, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  padding: 0.8rem 1.5rem;
+  border-radius: 50px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--border-color);
+  z-index: 2000;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  animation: toastPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.toast-success {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.toast-error {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+@keyframes toastPop {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 20px) scale(0.9);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* =========================================
+   6. Responsive Mobile Styles
+   ========================================= */
+@media (max-width: 768px) {
+
+  /* Navbar Mobile */
+  .navbar {
+    padding: 1rem;
+  }
+
+  .nav-toggle {
+    display: block;
+  }
+
+  .nav-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--bg-body);
+    /* Solid bg for menu */
+    flex-direction: column;
+    padding: var(--spacing-md);
+    border-bottom: 1px solid var(--border-color);
+    transform: translateY(-20px);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+  }
+
+  .nav-menu.open {
+    display: flex;
+    /* Override flex */
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+  }
+
+  .nav-item {
+    font-size: 1.1rem;
+    width: 100%;
+    text-align: center;
+    padding: 0.5rem;
+  }
+
+  .btn-link-nav {
+    width: 100%;
+    padding: 0.8rem;
+    margin-top: 0.5rem;
+  }
+
+  /* Main Content */
+  .main-content {
+    padding: var(--spacing-sm);
+  }
+
+  .auth-card {
+    padding: var(--spacing-md);
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    max-width: 100%;
+  }
+
+  .auth-card h1 {
+    font-size: 1.8rem;
+  }
+
+  /* Inputs Stack vertically */
+  .input-group {
+    flex-direction: column;
+  }
+
+  .input-group>* {
+    width: 100% !important;
+    /* Force full width on mobile */
+  }
+
+  /* Todo Items */
+  .todo-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+    position: relative;
+    padding-bottom: 3rem;
+    /* Space for actions */
+  }
+
+  .todo-checkbox {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .todo-content {
+    padding-left: 2.5rem;
+    /* Indent for checkbox */
+    width: 100%;
+  }
+
+  .todo-actions {
+    position: absolute;
+    bottom: 0.8rem;
+    right: 1rem;
+    display: flex;
+    gap: 0.5rem;
+  }
+
+  .todo-meta {
+    margin-top: 0.5rem;
+  }
+}
+
+/* =========================================
+   7. Data Table & Pagination
+   ========================================= */
+.table-container {
+  width: 100%;
+  margin-top: var(--spacing-lg);
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  /* rounded corners */
+}
+
+.todo-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.todo-table th {
+  text-align: left;
+  padding: 1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: hsla(0, 0%, 0%, 0.2);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.todo-table td {
+  padding: 1rem;
+  color: var(--text-main);
+  border-bottom: 1px solid hsla(255, 100%, 100%, 0.05);
+  vertical-align: middle;
+}
+
+.todo-table tr:last-child td {
+  border-bottom: none;
+}
+
+.todo-table tr:hover {
+  background: hsla(255, 100%, 100%, 0.02);
+}
+
+/* Pagination */
+.pagination-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-top: 1px solid var(--border-color);
+  background: hsla(0, 0%, 0%, 0.1);
+}
+
+.page-info {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Action Buttons in Table */
+.action-buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  transition: var(--transition);
+}
+
+.btn-icon:hover {
+  background: hsla(255, 100%, 100%, 0.1);
+  transform: scale(1.1);
+}
+
+.btn-icon.delete:hover {
+  background: rgba(255, 59, 48, 0.2);
+  border-color: rgba(255, 59, 48, 0.3);
+}
+
+/* =========================================
+   8. Responsive Table (Card View)
+   ========================================= */
+@media (max-width: 768px) {
+  .table-container {
+    background: transparent;
+    border: none;
+  }
+
+  .todo-table,
+  .todo-table tbody,
+  .todo-table tr,
+  .todo-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .todo-table thead {
+    display: none;
+    /* Hide header */
+  }
+
+  .todo-table tr {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    margin-bottom: 1rem;
+    padding: 1rem;
+    position: relative;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .todo-table td {
+    padding: 0.25rem 0;
+    border: none;
+    text-align: right;
+    /* Values right aligned */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Add pseudo-labels for context */
+  .todo-table td:nth-child(1)::before {
+    content: "Task";
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  .todo-table td:nth-child(2)::before {
+    content: "Priority";
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  .todo-table td:nth-child(3)::before {
+    content: "Status";
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  .todo-table td:nth-child(4)::before {
+    content: "Due";
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  .todo-table td:nth-child(5)::before {
+    content: "Actions";
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  /* Specific styling for the Task Title on mobile */
+  .todo-table td:nth-child(1) {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--text-main);
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 0.5rem;
+    display: block;
+    /* Full width title */
+    text-align: left;
+  }
+
+  .todo-table td:nth-child(1)::before {
+    display: none;
+  }
+
+  /* No label for title, cleaner */
+
+  .todo-table td:last-child {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--border-color);
+    justify-content: flex-end;
+    /* Actions to right */
+  }
+}

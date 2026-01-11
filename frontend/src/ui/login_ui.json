@@ -1,0 +1,57 @@
+{
+    "type": "container",
+    "className": "auth-container",
+    "children": [
+        {
+            "type": "card",
+            "className": "auth-card",
+            "children": [
+                {
+                    "type": "h1",
+                    "text": "Welcome Back 👋",
+                    "className": "text-center"
+                },
+                {
+                    "type": "div",
+                    "className": "input-group column",
+                    "children": [
+                        {
+                            "type": "input",
+                            "inputType": "text",
+                            "placeholder": "Email Address",
+                            "binding": "authEmail"
+                        },
+                        {
+                            "type": "input",
+                            "inputType": "password",
+                            "placeholder": "Password",
+                            "binding": "authPassword"
+                        },
+                        {
+                            "type": "button",
+                            "text": "Login",
+                            "className": "btn width-full",
+                            "action": "login"
+                        }
+                    ]
+                },
+                {
+                    "type": "div",
+                    "className": "auth-footer",
+                    "children": [
+                        {
+                            "type": "p",
+                            "text": "Don't have an account?"
+                        },
+                        {
+                            "type": "button",
+                            "text": "Register here",
+                            "className": "btn-link-nav",
+                            "action": "switchToRegister"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}
